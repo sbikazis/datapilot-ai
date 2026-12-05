@@ -6,7 +6,7 @@
 
 The public product landing page is [index.html](index.html). It explains the current product, links directly to the free synthetic-data demo, and states the current privacy and automation limitations.
 
-The self-serve SaaS rollout plan is documented in [SELF_SERVE_SAAS_PLAN.md](SELF_SERVE_SAAS_PLAN.md). The product is not yet a paid self-serve SaaS: checkout, customer accounts, persistent workspaces, background jobs and automated recurring delivery are not implemented.
+The self-serve SaaS rollout plan is documented in [SELF_SERVE_SAAS_PLAN.md](SELF_SERVE_SAAS_PLAN.md), and the build-ready security, order-state, upload, delivery and deletion contract is in [SAAS_IMPLEMENTATION_SPEC.md](SAAS_IMPLEMENTATION_SPEC.md). The product is not yet a paid self-serve SaaS: checkout, customer accounts, persistent workspaces, background jobs and automated recurring delivery are not implemented.
 
 ## What the product does today
 
