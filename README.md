@@ -67,6 +67,10 @@ pytest -q
 
 The suite covers analysis engines, upload-to-report journeys, report metrics and exports, AI context safeguards, visual themes and UI logic.
 
+## Fulfillment API foundation
+
+A disabled-by-default FastAPI boundary is available in `fulfillment_api.py`. It exposes narrowly scoped internal order creation/inspection, the existing normalized test-webhook contract, and paid-order upload intake. It intentionally does not implement checkout, Paddle signature verification, cloud storage, a background worker, or customer delivery. See [FULFILLMENT_API.md](FULFILLMENT_API.md). The API still uses the local prototype engine and must not be exposed publicly or used with real customer files.
+
 ## Local fulfillment prototype
 
 A testable, local-only one-time-report order engine is implemented in `fulfillment_engine.py`. It provides a SQLite order state machine, HMAC-verified and idempotent normalized payment events, paid-order upload tokens, bounded dataset intake, private local file storage, retryable report jobs, short-lived download tokens, refund revocation and explicit expiry deletion.
