@@ -252,7 +252,8 @@ class LocalFulfillmentEngine:
             if len(frame) > self.limits.max_rows or len(frame.columns) > self.limits.max_columns:
                 db.rollback()
                 raise UploadRejected("Dataset exceeds the configured row or column limit.")
-            object_key = f"{uuid.uuid4().hex}.source"
+            extension = Path(filename).suffix.lower()
+            object_key = f"{uuid.uuid4().hex}{extension}"
             self._write_private(object_key, payload)
             db.execute(
                 """UPDATE orders SET upload_key=?, upload_token_hash=NULL,
@@ -309,6 +310,24 @@ class LocalFulfillmentEngine:
                     (_iso(_utcnow()), order_id),
                 )
             raise FulfillmentError("Report processing failed; the order can be reviewed and retried.") from exc
+
+
+    def retry_order(self, order_id: str) -> None:
+        """Re-queue a failed paid order without creating another payment or upload."""
+        with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            order = db.execute("SELECT * FROM orders WHERE id=?", (order_id,)).fetchone()
+            if (
+                order is None or order["payment_state"] != "paid"
+                or order["fulfillment_state"] != "failed" or not order["upload_key"]
+            ):
+                db.rollback()
+                raise InvalidTransition("Only a failed paid order with a retained upload can be retried.")
+            db.execute(
+                "UPDATE orders SET fulfillment_state='queued', safe_error_code=NULL, updated_at=? WHERE id=?",
+                (_iso(_utcnow()), order_id),
+            )
+            db.commit()
 
     def download_report(self, order_id: str, token: str) -> bytes:
         with self._connect() as db:
