@@ -1,3 +1,4 @@
+from fulfillment_engine import LocalFulfillmentEngine
 from fulfillment_api import create_app
 
 
@@ -11,7 +12,12 @@ def test_fulfillment_api_is_disabled_by_default(monkeypatch):
     assert app.openapi_url is None
 
 
-def test_fulfillment_api_exposes_only_scoped_prototype_routes(engine):
+def test_fulfillment_api_exposes_only_scoped_prototype_routes(tmp_path):
+    engine = LocalFulfillmentEngine(
+        tmp_path / "orders.sqlite3",
+        tmp_path / "private",
+        webhook_secret="test-only-secret",
+    )
     app = create_app(engine=engine)
     paths = {route.path for route in app.routes}
     assert "/v1/internal/orders" in paths
