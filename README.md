@@ -2,6 +2,12 @@
 
 **Adaptive Data Intelligence Studio** for CSV, TSV, Excel and JSON datasets. DataPilot profiles a dataset, helps users investigate it through evidence-led analysis, and exports executive-ready reports.
 
+## Discover the product
+
+The public product landing page is [index.html](index.html). It explains the current product, links directly to the free synthetic-data demo, and states the current privacy and automation limitations.
+
+The self-serve SaaS rollout plan is documented in [SELF_SERVE_SAAS_PLAN.md](SELF_SERVE_SAAS_PLAN.md). The product is not yet a paid self-serve SaaS: checkout, customer accounts, persistent workspaces, background jobs and automated recurring delivery are not implemented.
+
 ## What the product does today
 
 - Upload CSV, TSV, XLSX, XLS and JSON datasets; inspect intake diagnostics and a read-only source preview.
