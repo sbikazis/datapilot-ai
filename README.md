@@ -66,3 +66,15 @@ pytest -q
 ```
 
 The suite covers analysis engines, upload-to-report journeys, report metrics and exports, AI context safeguards, visual themes and UI logic.
+
+## Local fulfillment prototype
+
+A testable, local-only one-time-report order engine is implemented in `fulfillment_engine.py`. It provides a SQLite order state machine, HMAC-verified and idempotent normalized payment events, paid-order upload tokens, bounded dataset intake, private local file storage, retryable report jobs, short-lived download tokens, refund revocation and explicit expiry deletion.
+
+Run its focused tests with:
+
+```bash
+pytest -q tests/test_fulfillment_engine.py
+```
+
+**Important:** this is a development prototype, not a production payment or hosting integration. It uses a local filesystem and a normalized test webhook contract; it does not connect to Paddle, expose checkout, send email, or provision cloud storage. Do not place real customer files in it. Live payments remain disabled until the adult merchant owner completes provider verification and payout approval. Production requires a provider-specific signature adapter, private object storage, secure deployment secrets, malware/archive safeguards, operational monitoring and end-to-end sandbox tests.
